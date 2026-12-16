@@ -10,7 +10,16 @@ WhoCan is a marketplace for any kind of everyday service: cleaning, makeup, repa
 
 ## AI tools used
 
-- Claude (Anthropic)
+- **Claude (Anthropic):** helped build the app code, tidy the code structure, write this README and prepare the pitch.
+
+## Sprint contributions
+
+Everything in this repo was built during the hackathon. There is no older work in it.
+
+- Customer side: posting requests, comparing offers, booking ready-to-book offers, chat, ratings, reporting an issue and requesting again
+- Pro side: jobs matched to their trade, sending offers, posting offers and requests, booking requests, finished-job pages
+- Explore, search and filters, a phone layout and a wide desktop layout
+- Code quality setup (ESLint and Prettier)
 
 ## How it works
 
