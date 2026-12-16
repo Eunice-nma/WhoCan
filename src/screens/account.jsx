@@ -64,7 +64,13 @@ export function Me({ params }) {
         {isPro ? (
           <>
             <Tile
-              title="My requests"
+              title="Requests I posted"
+              sub={open[0] ? open[0].title : 'Need something done? Post a request'}
+              badge={open.length ? String(open.length) : ''}
+              onClick={() => go(open.length ? 'requests' : 'post')}
+            />
+            <Tile
+              title="My offers"
               sub="Offers you have sent"
               badge={sentActive.length ? `${sentActive.length} waiting` : ''}
               onClick={() => go('offers')}

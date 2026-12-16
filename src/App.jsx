@@ -16,6 +16,7 @@ const ROUTES = {
   offers: S.ProOffers,
   post: S.Post,
   newOffer: S.NewOffer,
+  create: S.Create,
   sendOffer: S.SendOffer,
   offersList: S.OffersList,
   offerDetail: S.OfferDetail,
@@ -69,8 +70,8 @@ function Shell() {
                 key={k}
                 className="plus"
                 aria-label="New"
-                data-label={k === 'post' ? 'Post a request' : 'Post an offer'}
-                onClick={() => go(k)}
+                data-label={k === 'post' ? 'Post a request' : 'Create'}
+                onClick={() => go(k === 'newOffer' ? 'create' : k)}
               >
                 <Icon n="plus" s={22} />
               </button>

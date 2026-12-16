@@ -164,12 +164,17 @@ button.who { border: 1px solid var(--line); background: #fff }
 button.reqtop { width: 100%; border: 0; background: none; padding: 0; text-align: left }
 
 .tabs + .body { padding-top: 14px }
-button.jobtap { display: flex; flex-direction: column; gap: 8px; width: 100%; border: 0; background: none; padding: 0; text-align: left }
-.jobcard > button.jobtap > .grow { margin: 0 12px; display: block }
-.jobcard > button.jobtap > .ph { margin: 0 }
+button.jobtap { display: flex; flex-direction: row; align-items: flex-start; gap: 12px; width: 100%; border: 0; background: none; padding: 12px 12px 0; text-align: left }
+.jobcard > button.jobtap > .grow { margin: 0; flex: 1; min-width: 0; display: block }
+.jobcard > button.jobtap > .ph { margin: 0; border-radius: 10px }
+.jobcard > .row { margin-top: 4px }
 .jobcard > .row { padding: 0 }
 small.when { color: var(--o); font-weight: 600 }
 .big { font-size: 18px; display: block; margin-bottom: 2px }
 .jobcard > button.jobtap { margin-left: 0; margin-right: 0; width: 100% }
 .jobcard > .row { justify-content: flex-end }
 .jobcard > .row .btn { flex: 1 }
+
+.forpro { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); text-align: left }
+.forpro > span { flex: 1; display: flex; flex-direction: column; min-width: 0 }
+.forpro b { font-size: 15px }

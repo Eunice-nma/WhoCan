@@ -122,14 +122,14 @@ export function Requests({ params }) {
 }
 
 export function Post({ params }) {
-  const { act, back } = useApp()
+  const { act, back, go } = useApp()
   const pre = params.prefill || {}
   const [d, setD] = useState({
     title: pre.title || '',
     detail: '',
     date: '',
     time: '',
-    budget: '',
+    budget: pre.budget || '',
     cat: pre.cat || '',
     photo: '',
     forPro: pre.forPro || '',
@@ -140,7 +140,15 @@ export function Post({ params }) {
       <Header title="New request" onBack={back} />
       <div className="body pad">
         {pre.forPro && (
-          <div className="info">For {proById(pre.forPro)?.name}. They will be the first to reply.</div>
+          <button className="forpro" onClick={() => go('profile', { id: pre.forPro })}>
+            <Avatar src={proById(pre.forPro)?.av} name={proById(pre.forPro)?.name} size={40} />
+            <span>
+              <small>Request for</small>
+              <b>{proById(pre.forPro)?.name}</b>
+              <small>They will be the first to reply.</small>
+            </span>
+            <Icon n="next" />
+          </button>
         )}
         <Field
           label="What do you need done?"

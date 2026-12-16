@@ -16,7 +16,7 @@ import {
   H2,
   Header,
 } from '../ui.jsx'
-import { whenOf, TopTabs, Ask } from './shared.jsx'
+import { whenOf, TopTabs, Ask, Tile } from './shared.jsx'
 
 function JobCard({ j }) {
   const { s, go } = useApp()
@@ -24,14 +24,14 @@ function JobCard({ j }) {
   return (
     <div className="card jobcard">
       <button className="jobtap" onClick={() => go('jobDetail', { jobId: j.id })}>
-        <Photo src={j.img} cat={!j.img ? j.cat : null} h={150} />
+        <Photo src={j.img} cat={!j.img ? j.cat : null} h="sq" style={{ width: 112, flex: 'none' }} />
         <span className="grow">
           <b>{j.title}</b>
           <small>
             {j.who} · {j.area} · {j.offers} offer{j.offers === 1 ? '' : 's'}
           </small>
           {whenOf(j) && <small className="when">Needed {whenOf(j)}</small>}
-          <b className="price">{j.budget}</b>
+          <b className="price">{j.budget || 'Open budget'}</b>
         </span>
       </button>
       <div className="row between">
@@ -65,7 +65,7 @@ export function JobDetail({ params }) {
         <div className="kv">
           <div>
             <small>Budget</small>
-            <b>{j.budget}</b>
+            <b>{j.budget || 'Open'}</b>
           </div>
           <div>
             <small>Needed</small>
@@ -306,7 +306,7 @@ export function SendOffer({ params }) {
           <Photo src={j.img} cat={!j.img ? j.cat : null} h={140} />
           <b>{j.title}</b>
           <small>
-            {j.who} · {j.area} · budget {j.budget}
+            {j.who} · {j.area} · {j.budget ? `budget ${j.budget}` : 'open budget'}
             {whenOf(j) ? ' · needed ' + whenOf(j) : ''}
           </small>
         </div>
@@ -314,7 +314,7 @@ export function SendOffer({ params }) {
           label="Your price"
           value={d.price}
           onChange={set('price')}
-          placeholder={j.budget}
+          placeholder={j.budget || '₦15,000'}
           inputMode="numeric"
         />
         <Field label="How long will it take?" value={d.time} onChange={set('time')} placeholder="3 days" />
@@ -396,6 +396,27 @@ export function Booking({ params }) {
           </span>
         </div>
       )}
+    </>
+  )
+}
+
+export function Create() {
+  const { go, back } = useApp()
+  return (
+    <>
+      <Header title="Create" onBack={back} />
+      <div className="body pad">
+        <Tile
+          title="Post an offer"
+          sub="Something people can book you for, with a price"
+          onClick={() => go('newOffer')}
+        />
+        <Tile
+          title="Request something"
+          sub="Need something done? Ask for offers from other pros"
+          onClick={() => go('post')}
+        />
+      </div>
     </>
   )
 }
