@@ -2,7 +2,6 @@
 import React, { useState } from 'react'
 import { useApp } from '../store.jsx'
 import { Btn, Field, CategoryPicker, PhotoBox, Header } from '../ui.jsx'
-import { Tile } from './shared.jsx'
 
 const DOTS = [
   [44, 48],
@@ -16,7 +15,7 @@ const DOTS = [
 ]
 
 export function Welcome() {
-  const { go } = useApp()
+  const { go, act } = useApp()
   return (
     <div className="welcome">
       <svg viewBox="0 0 120 120" width="150" height="150" aria-label="WhoCan">
@@ -48,29 +47,11 @@ export function Welcome() {
         <Btn kind="orange" onClick={() => go('signup')}>
           Get started
         </Btn>
-        <Btn kind="light" onClick={() => go('signin')}>
+        <Btn kind="light" onClick={() => act.signIn('customer')}>
           I already have an account
         </Btn>
       </div>
     </div>
-  )
-}
-
-export function SignIn() {
-  const { act, back } = useApp()
-  return (
-    <>
-      <Header title="Sign in" onBack={back} />
-      <div className="body pad">
-        <p className="muted">Pick an account to go in with. Both start clean, with nothing in them yet.</p>
-        <Tile
-          title="Sign in as a customer"
-          sub="Post requests and book pros"
-          onClick={() => act.signIn('customer')}
-        />
-        <Tile title="Sign in as a pro" sub="Send offers and get booked" onClick={() => act.signIn('pro')} />
-      </div>
-    </>
   )
 }
 

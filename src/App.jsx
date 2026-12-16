@@ -7,7 +7,6 @@ import * as S from './screens/index.js'
 const ROUTES = {
   welcome: S.Welcome,
   signup: S.Signup,
-  signin: S.SignIn,
   becomePro: S.BecomePro,
   home: S.Home,
   explore: S.Explore,
