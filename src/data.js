@@ -1,0 +1,68 @@
+// Seed data: the other people on WhoCan. Your own requests, offers and listings start empty.
+export const img = (n) => `./img/${n}`
+
+export const PROS = [
+  { id: 'p1', name: 'Michael Woodworks', trade: 'Carpenter', cat: 'Home Services', area: 'Lekki, Lagos', rating: 4.7, jobs: 26, av: 'carpenter.jpg', bio: '12 years making wardrobes, shelves and TV consoles. Light wood is my thing.',
+    ready: [{ id: 'p1a', title: 'Floating shelves', price: '₦18,000', time: '3 days', img: 'shelf.jpg' }, { id: 'p1b', title: 'Lounge chair', price: '₦60,000', time: '2 weeks', img: 'chair.jpg' }, { id: 'p1c', title: 'Wardrobe doors', price: '₦90,000', time: '1 week', img: 'carpenter.jpg' }, { id: 'p1d', title: 'TV console', price: '₦85,000', time: '2 weeks', img: 'shelf.jpg' }],
+    done: [{ title: 'Floating shelves', when: 'Yesterday', rate: 5, img: 'shelf.jpg' }, { title: 'Wardrobe door', when: 'Last week', rate: 5, img: 'carpenter.jpg' }, { title: 'Lounge chair', when: '4 days ago', rate: 4, img: 'chair.jpg' }],
+    reviews: [{ who: 'David', rate: 5, job: 'Floating shelves', text: 'Neat work, finished a day early and cleaned up after himself.' }, { who: 'Blessing', rate: 5, job: 'TV console', text: 'Exactly what I wanted. He even fixed a wobble for free.' }] },
+  { id: 'p2', name: 'Grace Glam', trade: 'Makeup artist', cat: 'Beauty & Fashion', area: 'Yaba, Lagos', rating: 4.9, jobs: 58, av: 'makeup.jpg', bio: 'Soft glam, bridal and events. I come to you with my own lights.',
+    ready: [{ id: 'p2a', title: 'Soft glam', price: '₦15,000', time: '2 hours', img: 'gold.jpg' }, { id: 'p2b', title: 'Bridal makeup', price: '₦60,000', time: 'Half a day', img: 'gele.jpg' }, { id: 'p2c', title: 'Gele tying', price: '₦8,000', time: '1 hour', img: 'gele.jpg' }],
+    done: [{ title: 'Bridal trial', when: '3 days ago', rate: 5, img: 'gold.jpg' }, { title: 'Birthday glam', when: 'Last week', rate: 5, img: 'makeup.jpg' }],
+    reviews: [{ who: 'Ada', rate: 5, job: 'Bridal makeup', text: 'Everyone asked who did my makeup. Stayed perfect all day.' }, { who: 'Ngozi', rate: 5, job: 'Soft glam', text: 'On time and very gentle with my skin.' }] },
+  { id: 'p3', name: 'Ada Glam', trade: 'Hairstylist', cat: 'Beauty & Fashion', area: 'Ikeja, Lagos', rating: 4.6, jobs: 33, av: 'gele.jpg', bio: 'Wigs, installs and quick styles for any occasion.',
+    ready: [{ id: 'p3a', title: 'Wig install', price: '₦12,000', time: '2 hours', img: 'gele.jpg' }, { id: 'p3b', title: 'Silk press', price: '₦20,000', time: '3 hours', img: 'gold.jpg' }],
+    done: [{ title: 'Wig install', when: '2 days ago', rate: 5, img: 'gele.jpg' }], reviews: [{ who: 'Tina', rate: 5, job: 'Wig install', text: 'Clean, flat and natural looking.' }] },
+  { id: 'p4', name: 'Sade Beauty', trade: 'Braider', cat: 'Beauty & Fashion', area: 'Ibadan', rating: 4.5, jobs: 41, av: 'braids.jpg', bio: 'Knotless braids, cornrows and twists. Gentle hands.',
+    ready: [{ id: 'p4a', title: 'Knotless braids', price: '₦25,000', time: '5 hours', img: 'braids.jpg' }, { id: 'p4b', title: 'Cornrows', price: '₦10,000', time: '2 hours', img: 'braids.jpg' }],
+    done: [{ title: 'Knotless braids', when: 'Last week', rate: 5, img: 'braids.jpg' }], reviews: [{ who: 'Kemi', rate: 4, job: 'Knotless braids', text: 'Lovely work, a little late but worth it.' }] },
+  { id: 'p5', name: 'David Movers', trade: 'Driver and mover', cat: 'Transport', area: 'Kano', rating: 4.8, jobs: 72, av: 'driver.jpg', bio: 'Small moves, deliveries and airport pickups. I handle your things like mine.',
+    ready: [{ id: 'p5a', title: 'Two-room move', price: '₦35,000', time: '1 day', img: 'driver.jpg' }, { id: 'p5b', title: 'Airport pickup', price: '₦12,000', time: '1 hour', img: 'driver.jpg' }],
+    done: [{ title: 'Two-room move', when: 'Yesterday', rate: 5, img: 'driver.jpg' }], reviews: [{ who: 'Sam', rate: 5, job: 'Two-room move', text: 'Arrived on time and handled the TV carefully.' }] },
+  { id: 'p6', name: 'Mama Joy Kitchen', trade: 'Caterer', cat: 'Food', area: 'Enugu', rating: 4.9, jobs: 64, av: 'jollof.jpg', bio: 'Small chops, jollof by the tray, cakes and party packs.',
+    ready: [{ id: 'p6a', title: 'Small chops for 40', price: '₦60,000', time: '1 day', img: 'jollof.jpg' }, { id: 'p6b', title: 'Birthday cake', price: '₦25,000', time: '2 days', img: 'cake.jpg' }],
+    done: [{ title: 'Wedding cake', when: '5 days ago', rate: 5, img: 'cake.jpg' }], reviews: [{ who: 'Chika', rate: 5, job: 'Small chops for 40', text: 'Hot, fresh and enough for everybody.' }] },
+  { id: 'p7', name: 'James Painters', trade: 'Painter', cat: 'Home Services', area: 'Port Harcourt', rating: 4.4, jobs: 19, av: 'painter.jpg', bio: 'Interior and exterior painting. Clean edges, no stains on your floor.',
+    ready: [{ id: 'p7a', title: 'Paint two rooms', price: '₦70,000', time: '3 days', img: 'painter.jpg' }],
+    done: [{ title: 'Living room', when: 'Last week', rate: 4, img: 'painter.jpg' }], reviews: [{ who: 'Mary', rate: 4, job: 'Living room', text: 'Good finish. Covered the furniture well.' }] },
+  { id: 'p8', name: 'Ibrahim Plumbing', trade: 'Plumber', cat: 'Repairs', area: 'Wuse, Abuja', rating: 4.6, jobs: 37, av: 'plumber.jpg', bio: 'Leaks, tanks, taps and bathroom fittings, same day when I can.',
+    ready: [{ id: 'p8a', title: 'Fix a leaking tap', price: '₦6,000', time: '1 hour', img: 'plumber.jpg' }, { id: 'p8b', title: 'Install a water tank', price: '₦45,000', time: '1 day', img: 'plumber.jpg' }],
+    done: [{ title: 'Bathroom leak', when: '4 days ago', rate: 5, img: 'plumber.jpg' }], reviews: [{ who: 'Efe', rate: 5, job: 'Bathroom leak', text: 'Found the problem in minutes.' }] },
+  { id: 'p9', name: 'Tobi Designs', trade: 'UI/UX designer', cat: 'Technology', area: 'Remote', rating: 4.8, jobs: 22, av: null, bio: 'App and website design that people actually enjoy using.',
+    ready: [{ id: 'p9a', title: 'App design', price: '₦150,000', time: '3 weeks' }, { id: 'p9b', title: 'Logo design', price: '₦40,000', time: '5 days' }],
+    done: [{ title: 'Delivery app', when: 'Last month', rate: 5 }], reviews: [{ who: 'Uche', rate: 5, job: 'App design', text: 'Clear thinking and quick to revise.' }] },
+  { id: 'p10', name: 'Femi Codes', trade: 'Web developer', cat: 'Technology', area: 'Remote', rating: 4.7, jobs: 18, av: null, bio: 'Shop websites and simple web apps that load fast on any phone.',
+    ready: [{ id: 'p10a', title: 'Build a shop website', price: '₦200,000', time: '3 weeks' }],
+    done: [{ title: 'Bakery website', when: 'Last month', rate: 5 }], reviews: [{ who: 'Tom', rate: 5, job: 'Bakery website', text: 'Delivered on time and explained everything.' }] },
+  { id: 'p12', name: 'Stitch by Sam', trade: 'Tailor', cat: 'Beauty & Fashion', area: 'Ibadan', rating: 4.8, jobs: 80, av: 'tailor.jpg', bio: 'Asoebi, corporate wear and quick alterations.',
+    ready: [{ id: 'p12a', title: 'Asoebi outfit', price: '₦30,000', time: '1 week', img: 'asoebi.jpg' }, { id: 'p12b', title: 'Alterations', price: '₦3,000', time: '1 day', img: 'tailor.jpg' }],
+    done: [{ title: 'Asoebi for 6', when: 'Last week', rate: 5, img: 'asoebi.jpg' }], reviews: [{ who: 'Joy', rate: 5, job: 'Asoebi outfit', text: 'Perfect fit and ready before the party.' }] },
+]
+
+// Jobs other customers have posted. Pros see the ones that match what they picked.
+export const JOBS = [
+  { id: 'j1', title: 'Shelves for my living room', cat: 'Home Services', area: 'Lekki, Lagos', who: 'Blessing', budget: '₦18,000', offers: 2, img: 'shelf.jpg' },
+  { id: 'j2', title: 'Build a TV console', cat: 'Home Services', area: 'Ibadan', who: 'Peter', budget: '₦85,000', offers: 5, img: 'carpenter.jpg' },
+  { id: 'j3', title: 'Make a lounge chair', cat: 'Home Services', area: 'Yaba, Lagos', who: 'Daniel', budget: '₦60,000', offers: 1, img: 'chair.jpg' },
+  { id: 'j4', title: 'Paint two rooms', cat: 'Home Services', area: 'Port Harcourt', who: 'James', budget: '₦70,000', offers: 3, img: 'painter.jpg' },
+  { id: 'j5', title: 'Fix a leaking kitchen tap', cat: 'Repairs', area: 'Wuse, Abuja', who: 'Efe', budget: '₦6,000', offers: 2 },
+  { id: 'j6', title: 'Laptop screen replacement', cat: 'Repairs', area: 'Ikeja, Lagos', who: 'Tunde', budget: '₦35,000', offers: 1 },
+  { id: 'j7', title: 'Makeup for Saturday', cat: 'Beauty & Fashion', area: 'Yaba, Lagos', who: 'Ngozi', budget: '₦15,000', offers: 4, img: 'gold.jpg' },
+  { id: 'j8', title: 'Knotless braids', cat: 'Beauty & Fashion', area: 'Ibadan', who: 'Kemi', budget: '₦25,000', offers: 2, img: 'braids.jpg' },
+  { id: 'j9', title: 'Sew 6 asoebi outfits', cat: 'Beauty & Fashion', area: 'Kano', who: 'Joy', budget: '₦150,000', offers: 3, img: 'asoebi.jpg' },
+  { id: 'j10', title: 'Deep clean a 3 bedroom flat', cat: 'Cleaning', area: 'Lekki, Lagos', who: 'Mercy', budget: '₦25,000', offers: 3 },
+  { id: 'j11', title: 'Help me move', cat: 'Transport', area: 'Yaba, Lagos', who: 'Daniel', budget: '₦10,000', offers: 1, img: 'driver.jpg' },
+  { id: 'j12', title: 'Offload a truck of tiles', cat: 'Transport', area: 'Kano', who: 'Chika', budget: '₦15,000', offers: 3 },
+  { id: 'j13', title: 'Small chops for 40', cat: 'Food', area: 'Enugu', who: 'Mary', budget: '₦60,000', offers: 4, img: 'jollof.jpg' },
+  { id: 'j14', title: 'Birthday cake for Sunday', cat: 'Food', area: 'Ikeja, Lagos', who: 'Kemi', budget: '₦20,000', offers: 2, img: 'cake.jpg' },
+  { id: 'j15', title: 'Photographer for a naming ceremony', cat: 'Events', area: 'Ibadan', who: 'Chris', budget: '₦50,000', offers: 2 },
+  { id: 'j16', title: 'Design my delivery app', cat: 'Technology', area: 'Remote', who: 'Mary', budget: '₦150,000', offers: 6 },
+  { id: 'j17', title: 'Build a small shop website', cat: 'Technology', area: 'Remote', who: 'Femi', budget: '₦200,000', offers: 4 },
+  { id: 'j19', title: 'Logo for my bakery', cat: 'Creative', area: 'Remote', who: 'Amaka', budget: '₦40,000', offers: 5 },
+  { id: 'j20', title: 'Maths tutor for JSS 2', cat: 'Education', area: 'Abuja', who: 'Ruth', budget: '₦20,000', offers: 2 },
+  { id: 'j21', title: 'Weekend nanny', cat: 'Care', area: 'Lekki, Lagos', who: 'Funke', budget: '₦30,000', offers: 3 },
+  { id: 'j22', title: 'Virtual assistant for 3 hours a day', cat: 'Other', area: 'Remote', who: 'Sam', budget: '₦60,000', offers: 2 },
+]
+
+export const REASONS = ['Did not show up', 'Work was not right', 'Price changed', 'Something else']
+export const AUTO_REPLIES = ['Sure, I can do that.', 'Yes, that works for me.', 'Let me check and get back to you shortly.', 'I can be there on time.', 'Thanks! I will send the details now.']
