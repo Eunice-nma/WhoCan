@@ -2,6 +2,7 @@
 import React, { useState } from 'react'
 import { useApp } from '../store.jsx'
 import { Btn, Field, CategoryPicker, PhotoBox, Header } from '../ui.jsx'
+import { Tile } from './shared.jsx'
 
 const DOTS = [
   [44, 48],
@@ -47,8 +48,29 @@ export function Welcome() {
         <Btn kind="orange" onClick={() => go('signup')}>
           Get started
         </Btn>
+        <Btn kind="light" onClick={() => go('signin')}>
+          I already have an account
+        </Btn>
       </div>
     </div>
+  )
+}
+
+export function SignIn() {
+  const { act, back } = useApp()
+  return (
+    <>
+      <Header title="Sign in" onBack={back} />
+      <div className="body pad">
+        <p className="muted">Pick an account to go in with. Both start clean, with nothing in them yet.</p>
+        <Tile
+          title="Sign in as a customer"
+          sub="Post requests and book pros"
+          onClick={() => act.signIn('customer')}
+        />
+        <Tile title="Sign in as a pro" sub="Send offers and get booked" onClick={() => act.signIn('pro')} />
+      </div>
+    </>
   )
 }
 

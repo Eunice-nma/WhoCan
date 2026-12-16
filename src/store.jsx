@@ -262,6 +262,20 @@ export function AppProvider({ children }) {
         hist.current = []
         setRoute({ name: home(role), params: {} })
       },
+      // demo sign in: a clean account with nothing in it, so there is no sign up to fill in
+      signIn: (role) =>
+        act.signUp(
+          role === 'pro'
+            ? {
+                name: 'Nma',
+                phone: '',
+                area: 'Lekki, Lagos',
+                role,
+                trade: 'Makeup artist',
+                cats: ['Beauty & Fashion', 'Other'],
+              }
+            : { name: 'Nma', phone: '', area: 'Lekki, Lagos', role },
+        ),
       logout: () => {
         localStorage.removeItem(KEY)
         setS({ ...blank })
