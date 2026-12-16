@@ -136,7 +136,11 @@ button.who { border: 1px solid var(--line); background: #fff }
 .phone { --w: 880px }
 .phone.narrow { --w: 560px }
 .toast { z-index: 5 }
-@media (min-width: 900px) {
+/* job lists: one column on phones, two on wide screens */
+.postbtns { display: none }
+.joblist { display: flex; flex-direction: column; gap: 10px }
+
+@media (min-width: 760px) {
   body { background: var(--soft) }
   .phone { max-width: none; width: 100%; height: 100dvh; margin: 0; border-radius: 0; box-shadow: none }
   .phone.hasnav { display: grid; grid-template-columns: 240px 1fr; grid-template-rows: 100% }
@@ -163,14 +167,11 @@ button.who { border: 1px solid var(--line); background: #fff }
   .pb { height: 46px; border-radius: 10px; font-size: 15px; font-weight: 600; font-family: inherit; padding: 0 14px }
   .pb.solid { background: var(--o); color: #fff; border: 1px solid var(--o) }
   .pb.line { background: transparent; color: var(--k); border: 1px solid var(--k) }
-  .joblist { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 0 14px; align-items: start }
-  .joblist .jobcard { margin: 0 }
-  .joblist .jobtap > .ph { width: 132px !important }
+  .joblist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 0 14px; align-items: stretch }
+  .joblist .jobcard { margin: 0; display: flex; flex-direction: column }
+  .joblist .jobcard > .row { margin-top: auto; padding-top: 8px }
+  .joblist .jobtap > .ph { width: clamp(96px, 38%, 132px) !important }
 }
-
-/* job lists */
-.postbtns { display: none }
-.joblist { display: flex; flex-direction: column; gap: 10px }
 
 /* square pictures */
 button.reqtop { width: 100%; border: 0; background: none; padding: 0; text-align: left }
