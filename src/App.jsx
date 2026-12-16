@@ -65,16 +65,35 @@ function Shell() {
             Who<i>Can</i>
           </div>
           {nav.map(([k, l, ic]) =>
-            k === 'post' || k === 'newOffer' ? (
+            k === 'post' ? (
               <button
                 key={k}
                 className="plus"
                 aria-label="New"
-                data-label={k === 'post' ? 'Post a request' : 'Create'}
-                onClick={() => go(k === 'newOffer' ? 'create' : k)}
+                data-label="Post a request"
+                onClick={() => go(k)}
               >
                 <Icon n="plus" s={22} />
               </button>
+            ) : k === 'newOffer' ? (
+              <React.Fragment key={k}>
+                <button
+                  className="plus plus-m"
+                  aria-label="Post"
+                  data-label="Post"
+                  onClick={() => go('create')}
+                >
+                  <Icon n="plus" s={22} />
+                </button>
+                <div className="postbtns">
+                  <button className="pb solid" onClick={() => go('newOffer')}>
+                    Post an offer
+                  </button>
+                  <button className="pb line" onClick={() => go('post')}>
+                    Post a request
+                  </button>
+                </div>
+              </React.Fragment>
             ) : (
               <button key={k} className={route.name === k ? 'on' : ''} onClick={() => reset(k)}>
                 <Icon n={ic} s={20} />

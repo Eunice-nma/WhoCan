@@ -152,13 +152,17 @@ export function ProJobs() {
             <Icon n="next" s={16} />
           </button>
         ))}
-        {top.map((j) => (
-          <JobCard key={j.id} j={j} />
-        ))}
+        <div className="joblist">
+          {top.map((j) => (
+            <JobCard key={j.id} j={j} />
+          ))}
+        </div>
         {rest.length > 0 && <H2>Other jobs</H2>}
-        {rest.map((j) => (
-          <JobCard key={j.id} j={j} />
-        ))}
+        <div className="joblist">
+          {rest.map((j) => (
+            <JobCard key={j.id} j={j} />
+          ))}
+        </div>
         {!top.length && (
           <Empty
             title="No jobs yet"
@@ -404,7 +408,7 @@ export function Create() {
   const { go, back } = useApp()
   return (
     <>
-      <Header title="Create" onBack={back} />
+      <Header title="Post" onBack={back} />
       <div className="body pad">
         <Tile
           title="Post an offer"
