@@ -1,43 +1,85 @@
 # WhoCan
 
-Find someone who can. A marketplace for any kind of service: customers post a job, pros send offers, the customer compares and picks, then rates the work.
+**Find someone who can.**
 
-This first version runs entirely in the browser. Everything you create (requests, offers, chats, notifications) is saved on your device in localStorage under `whocan:v1`. Your own lists start empty. The people and jobs you see (the pros, "You might like", the jobs a pro sees) are sample data.
+WhoCan is a marketplace for any kind of everyday service: cleaning, makeup, repairs, carpentry, design, tech help and more. A customer posts what they need (or browses pros), pros send offers, and the customer compares, accepts, marks the job done and rates it. Payment happens between the two people, outside the app.
+
+## Team
+
+- Nma Ndidi
+
+## AI tools used
+
+- Claude (Anthropic)
+
+## How it works
+
+1. **Sign up** as someone who needs something done, or as a pro who offers a service.
+2. **Customers** post a request (type of work, photo, date or deadline, budget) or browse Explore and pro profiles. Offers arrive, and the customer opens Details, accepts one, chats, marks the job done and rates it. They can report an issue, end the work, or request a finished job again in one tap.
+3. **Pros** see jobs that match what they can do, open the details, and send an offer. They can also post ready-to-book offers on their profile, and customers can book those directly.
+
+## Features
+
+- 12 job types, with example jobs for each
+- Requests with photo, optional date, time and budget
+- Offers matched to the type of work, with times based on the customer's deadline
+- Waiting, In progress and Done tabs, with a full job page
+- Ready-to-book offers and booking requests for pros
+- Ratings, reviews, and reporting an issue
+- Chat and notifications
+- Explore with search, job type filters and ready-to-book or pro views
+- Works on phones and on a wide desktop screen
+
+## Tech
+
+- React 18 and Vite
+- Plain CSS (Outfit font)
+- State saved in the browser (localStorage), no backend yet
+- ESLint and Prettier for code quality
 
 ## Run it
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # outputs /dist, ready to host anywhere
+npm run dev       # http://localhost:5173
+npm run build     # outputs /dist, ready to host anywhere
+npm run lint      # check the code
+npm run format    # tidy the formatting
 ```
 
-To put it online: push this folder to GitHub, then import the repo in Vercel or Netlify. No settings needed (build command `npm run build`, output folder `dist`).
+To put it online, push this folder to GitHub and import the repo in Vercel or Netlify. No settings needed (build command `npm run build`, output folder `dist`).
 
-## What you can do
+## Project structure
 
-- **Sign up** and choose I need something done or I offer a service. Pros pick their trade and the broad job types they can do (at least 3 is encouraged).
-- **Customer:** post a request (type of work, photo, date or deadline, budget) and watch offers arrive, open Details, accept, mark done, rate, or report an issue. Chat with any pro. Browse Explore and pro profiles.
-- **Pro:** see jobs that match your picked job types (your main type first, then the others), send an offer, post ready-to-book offers on your profile, and mark accepted jobs as done.
-- A customer can become a pro from Me or Settings, and then switch sides with the small link at the bottom of Me.
-- Log out clears everything saved on this device, so you can sign up again and see the empty states.
+```
+src/
+  main.jsx            entry point
+  App.jsx             router, layout and bottom nav
+  store.jsx           all state and actions, saved to localStorage
+  data.js             sample pros, ready-to-book offers and jobs
+  illustrations.js    the 12 job types and their illustrations
+  ui.jsx              shared pieces (buttons, tabs, photo picker, empty states)
+  styles.css          the look (black, burnt orange, white)
+  screens/
+    index.js          lists every screen for the router
+    shared.jsx        pieces used by several screens
+    onboarding.jsx    welcome, sign up, become a pro
+    browse.jsx        home, explore, pro profiles
+    requests.jsx      post, offers, job, rate, report, done
+    pro.jsx           jobs, job details, send offer, bookings
+    account.jsx       Me and settings
+    messages.jsx      chats and notifications
+public/img            sample photos
+```
 
-## How the pretend people work
+## Sample data and the pretend people
 
-With no backend yet, `src/store.jsx` has a `simulate()` function that runs every second or so. When you post a request, three sample pros send offers after about 5, 11 and 18 seconds. When you send an offer, the sample customer accepts after about 14 seconds. Chat replies are canned. Replace these with real database calls when you add a backend.
+There is no backend yet, so the pros, jobs and photos are sample data, and your own requests, offers and chats are saved on your device under `whocan:v1`. Logging out clears them.
 
-## Files
-
-- `src/data.js` sample pros and jobs
-- `src/illustrations.js` the 12 job types, their example jobs, and illustrations
-- `src/store.jsx` all state and actions, saved to localStorage
-- `src/screens.jsx` every screen
-- `src/ui.jsx` shared pieces (pills, photo box, tabs)
-- `src/styles.css` the look (black, burnt orange, white, Outfit)
-- `public/img` sample photos (low resolution)
+To make the app feel alive, `simulate()` in `src/store.jsx` runs every second or so. When you post a request, sample pros send offers after a few seconds. When you send an offer, a sample customer replies and can book it. Chat replies are canned. These are the parts to replace with real database calls.
 
 ## Next steps
 
-1. Backend (for example Supabase): accounts, requests, offers, chat in real time, photo uploads.
-2. Matching: use job type, area and distance, urgency and budget to decide who sees which request.
-3. Replace the sample photos and write real ID verification for pros.
+1. Backend (for example Supabase): accounts, requests, offers, real-time chat, photo uploads.
+2. Smarter matching using job type, area, distance, urgency and budget.
+3. ID verification for pros, and in-app payments if needed.

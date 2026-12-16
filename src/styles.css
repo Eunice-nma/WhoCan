@@ -40,7 +40,7 @@ p { margin: 0; line-height: 1.5 }
 .pill { flex: none; height: 28px; padding: 0 11px; border-radius: 14px; border: 1px solid #DEDAD2; background: #fff; font-size: 12px; font-weight: 600 }
 .pill.on { background: var(--k); color: #fff; border-color: var(--k) }
 .info { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: 12px; line-height: 1.5 }
-.photobox { height: 150px; border-radius: 12px; border: 1px dashed #B9B4AA; padding: 0; overflow: hidden; display: flex; align-items: center; justify-content: center }
+.photobox { aspect-ratio: 1 / 1; width: 100%; max-width: 320px; border-radius: 12px; border: 1px dashed #B9B4AA; padding: 0; overflow: hidden; display: flex; align-items: center; justify-content: center }
 .tabs { flex: none; display: flex; margin: 0 14px; border-bottom: 1px solid #F0EDE7 }
 .tabs button { flex: 1; min-height: 42px; border: 0; background: none; font-size: 13px; font-weight: 600; border-bottom: 2px solid transparent }
 .tabs button.on { border-bottom-color: var(--k) }
@@ -161,8 +161,6 @@ button.who { border: 1px solid var(--line); background: #fff }
 }
 
 /* square pictures */
-.gcard .ph { object-position: 50% 30% }
-.thumbs .ph { object-position: 50% 30% }
 button.reqtop { width: 100%; border: 0; background: none; padding: 0; text-align: left }
 
 .tabs + .body { padding-top: 14px }
@@ -175,4 +173,3 @@ small.when { color: var(--o); font-weight: 600 }
 .jobcard > button.jobtap { margin-left: 0; margin-right: 0; width: 100% }
 .jobcard > .row { justify-content: flex-end }
 .jobcard > .row .btn { flex: 1 }
-.jobcard .ph { aspect-ratio: 4 / 3; height: auto !important; object-position: 50% 25% }

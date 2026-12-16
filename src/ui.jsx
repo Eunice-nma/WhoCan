@@ -1,3 +1,4 @@
+/* Small shared UI pieces: buttons, tabs, photo picker, empty states, icons. */
 import React, { useRef, useState } from 'react'
 import { CATEGORIES, EXAMPLES, illustration, illustrationBg } from './illustrations.js'
 import { img } from './data.js'
@@ -18,27 +19,79 @@ const P = {
   close: 'M6 6l12 12M18 6L6 18',
 }
 export const Icon = ({ n, s = 20 }) => (
-  <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={P[n]} /></svg>
+  <svg
+    width={s}
+    height={s}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d={P[n]} />
+  </svg>
 )
 
-export const Btn = ({ kind = 'dark', children, style, ...p }) => <button className={'btn ' + kind} style={style} {...p}>{children}</button>
-export const Stars = ({ n }) => <span className="stars">{'★'.repeat(n)}<span style={{ opacity: 0.25 }}>{'★'.repeat(5 - n)}</span></span>
+export const Btn = ({ kind = 'dark', children, style, ...p }) => (
+  <button className={'btn ' + kind} style={style} {...p}>
+    {children}
+  </button>
+)
+export const Stars = ({ n }) => (
+  <span className="stars">
+    {'★'.repeat(n)}
+    <span style={{ opacity: 0.25 }}>{'★'.repeat(5 - n)}</span>
+  </span>
+)
 export const Photo = ({ src, h = 140, cat, style }) => {
-  const s = src ? (src.startsWith('data:') || src.startsWith('http') ? src : img(src)) : cat ? illustration(cat) : null
+  const s = src
+    ? src.startsWith('data:') || src.startsWith('http')
+      ? src
+      : img(src)
+    : cat
+      ? illustration(cat)
+      : null
   const sq = h === 'sq' // square tile: the picture keeps most of its frame
   const box = sq ? { aspectRatio: '1 / 1', height: 'auto' } : { height: h }
-  if (!src && cat) return <div className="ph" style={{ ...box, background: illustrationBg(cat), ...style }}><img src={s} alt="" style={sq ? { width: '62%', height: '62%' } : { height: Math.min(h, 120), width: Math.min(h, 120) }} /></div>
+  if (!src && cat)
+    return (
+      <div className="ph" style={{ ...box, background: illustrationBg(cat), ...style }}>
+        <img
+          src={s}
+          alt=""
+          style={sq ? { width: '62%', height: '62%' } : { height: Math.min(h, 120), width: Math.min(h, 120) }}
+        />
+      </div>
+    )
   return <img className="ph" src={s || ''} alt="" style={{ ...box, ...style }} />
 }
-export const Avatar = ({ src, name = '?', size = 44 }) => src
-  ? <img className="av" src={img(src)} alt="" style={{ width: size, height: size }} />
-  : <span className="av ini" style={{ width: size, height: size, fontSize: size * 0.4 }}>{name.trim()[0]?.toUpperCase()}</span>
+export const Avatar = ({ src, name = '?', size = 44 }) =>
+  src ? (
+    <img className="av" src={img(src)} alt="" style={{ width: size, height: size }} />
+  ) : (
+    <span className="av ini" style={{ width: size, height: size, fontSize: size * 0.4 }}>
+      {name.trim()[0]?.toUpperCase()}
+    </span>
+  )
 
 export const Field = ({ label, hint, ...p }) => (
-  <label className="field"><span className="lbl">{label}{hint && <em> {hint}</em>}</span><input {...p} /></label>
+  <label className="field">
+    <span className="lbl">
+      {label}
+      {hint && <em> {hint}</em>}
+    </span>
+    <input {...p} />
+  </label>
 )
 export const Area = ({ label, hint, ...p }) => (
-  <label className="field"><span className="lbl">{label}{hint && <em> {hint}</em>}</span><textarea rows={3} {...p} /></label>
+  <label className="field">
+    <span className="lbl">
+      {label}
+      {hint && <em> {hint}</em>}
+    </span>
+    <textarea rows={3} {...p} />
+  </label>
 )
 
 // Broad job-type pills. single = pick one, otherwise pick many. The grey box explains who gets the request.
@@ -56,8 +109,19 @@ export function CategoryPicker({ value, onChange, single = true, label, dflt }) 
     <div className="field">
       {label && <span className="lbl">{label}</span>}
       <div className="pills">
-        {list.map((c) => <button type="button" key={c} className={'pill' + (sel.includes(c) ? ' on' : '')} onClick={() => tap(c)}>{c}</button>)}
-        <button type="button" className="pill more" onClick={() => setMore(!more)}>{more ? 'Less' : 'More +'}</button>
+        {list.map((c) => (
+          <button
+            type="button"
+            key={c}
+            className={'pill' + (sel.includes(c) ? ' on' : '')}
+            onClick={() => tap(c)}
+          >
+            {c}
+          </button>
+        ))}
+        <button type="button" className="pill more" onClick={() => setMore(!more)}>
+          {more ? 'Less' : 'More +'}
+        </button>
       </div>
       <div className="info">{touched && sel.includes(touched) ? EXAMPLES[touched] : dflt}</div>
     </div>
@@ -68,18 +132,41 @@ export function CategoryPicker({ value, onChange, single = true, label, dflt }) 
 export function PhotoBox({ value, onChange, cat, note }) {
   const ref = useRef()
   const pick = (e) => {
-    const f = e.target.files?.[0]; if (!f) return
+    const f = e.target.files?.[0]
+    if (!f) return
     const r = new FileReader()
-    r.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 800 / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); onChange(c.toDataURL('image/jpeg', 0.72)) }; im.src = r.result }
+    r.onload = () => {
+      const im = new Image()
+      im.onload = () => {
+        const k = Math.min(1, 800 / Math.max(im.width, im.height))
+        const c = document.createElement('canvas')
+        c.width = im.width * k
+        c.height = im.height * k
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height)
+        onChange(c.toDataURL('image/jpeg', 0.72))
+      }
+      im.src = r.result
+    }
     r.readAsDataURL(f)
   }
   const bg = !value && cat ? illustrationBg(cat) : '#fff'
   return (
     <div className="field">
-      <button type="button" className="photobox" style={{ background: bg }} onClick={() => ref.current.click()}>
-        {value ? <img src={value} alt="" style={{ width: '100%', height: 150, objectFit: 'cover' }} />
-          : cat ? <img src={illustration(cat)} alt="" style={{ width: 124, height: 124 }} />
-          : <span className="muted"><Icon n="photo" s={18} /> Add a photo</span>}
+      <button
+        type="button"
+        className="photobox"
+        style={{ background: bg }}
+        onClick={() => ref.current.click()}
+      >
+        {value ? (
+          <img src={value} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        ) : cat ? (
+          <img src={illustration(cat)} alt="" style={{ width: 124, height: 124 }} />
+        ) : (
+          <span className="muted">
+            <Icon n="photo" s={18} /> Add a photo
+          </span>
+        )}
       </button>
       <span className="note">{value ? 'Tap to change your photo' : note}</span>
       <input ref={ref} type="file" accept="image/*" hidden onChange={pick} />
@@ -87,23 +174,61 @@ export function PhotoBox({ value, onChange, cat, note }) {
   )
 }
 
-const ART = {"list": "<rect x=\"14\" y=\"10\" width=\"36\" height=\"46\" rx=\"5\"/><path d=\"M24 10v-3h16v3\"/><path d=\"M22 26h20M22 36h14\"/><path d=\"M22 46l4 4 8-8\" stroke=\"#B04A12\"/>", "tools": "<rect x=\"10\" y=\"22\" width=\"44\" height=\"30\" rx=\"5\"/><path d=\"M24 22v-6h16v6M10 36h44\"/><circle cx=\"32\" cy=\"36\" r=\"3\" stroke=\"#B04A12\"/>", "chat": "<path d=\"M10 14h44v30H30l-12 10V44h-8z\"/><path d=\"M22 26h20M22 34h12\" /><circle cx=\"46\" cy=\"34\" r=\"0\"/>"}
+const ART = {
+  list: '<rect x="14" y="10" width="36" height="46" rx="5"/><path d="M24 10v-3h16v3"/><path d="M22 26h20M22 36h14"/><path d="M22 46l4 4 8-8" stroke="#B04A12"/>',
+  tools:
+    '<rect x="10" y="22" width="44" height="30" rx="5"/><path d="M24 22v-6h16v6M10 36h44"/><circle cx="32" cy="36" r="3" stroke="#B04A12"/>',
+  chat: '<path d="M10 14h44v30H30l-12 10V44h-8z"/><path d="M22 26h20M22 34h12" /><circle cx="46" cy="34" r="0"/>',
+}
 export const Empty = ({ title, text, action, art }) => {
-  const k = art || (/offer|booking|jobs/i.test(title) ? 'tools' : /chat|message/i.test(title) ? 'chat' : 'list')
+  const k =
+    art || (/offer|booking|jobs/i.test(title) ? 'tools' : /chat|message/i.test(title) ? 'chat' : 'list')
   return (
-  <div className="empty">
-    <svg width="72" height="72" viewBox="0 0 64 64" fill="none" stroke="#1C1C1A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: ART[k] }} />
-    <b>{title}</b><p>{text}</p>{action}</div>
+    <div className="empty">
+      <svg
+        width="72"
+        height="72"
+        viewBox="0 0 64 64"
+        fill="none"
+        stroke="#1C1C1A"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        dangerouslySetInnerHTML={{ __html: ART[k] }}
+      />
+      <b>{title}</b>
+      <p>{text}</p>
+      {action}
+    </div>
   )
 }
 export const Tabs = ({ items, value, onChange }) => (
-  <div className="tabs">{items.map(([k, l]) => <button key={k} className={value === k ? 'on' : ''} onClick={() => onChange(k)}>{l}</button>)}</div>
+  <div className="tabs">
+    {items.map(([k, l]) => (
+      <button key={k} className={value === k ? 'on' : ''} onClick={() => onChange(k)}>
+        {l}
+      </button>
+    ))}
+  </div>
 )
 export const H2 = ({ children }) => <h2 className="h2">{children}</h2>
 
 export const Header = ({ title, onBack, right }) => (
-  <div className="bar">{onBack ? <button className="ib" onClick={onBack} aria-label="Back"><Icon n="back" /></button> : <span style={{ width: 40 }} />}<h1>{title}</h1><div className="right">{right}</div></div>
+  <div className="bar">
+    {onBack ? (
+      <button className="ib" onClick={onBack} aria-label="Back">
+        <Icon n="back" />
+      </button>
+    ) : (
+      <span style={{ width: 40 }} />
+    )}
+    <h1>{title}</h1>
+    <div className="right">{right}</div>
+  </div>
 )
 export const IconBtn = ({ n, dot, onClick, label }) => (
-  <button className="ib" onClick={onClick} aria-label={label}><Icon n={n} s={18} />{dot ? <i className="dot" /> : null}</button>
+  <button className="ib" onClick={onClick} aria-label={label}>
+    <Icon n={n} s={18} />
+    {dot ? <i className="dot" /> : null}
+  </button>
 )
