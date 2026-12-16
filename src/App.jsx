@@ -7,7 +7,7 @@ const ROUTES = {
   welcome: S.Welcome, signup: S.Signup, becomePro: S.BecomePro,
   home: S.Home, explore: S.Explore, requests: S.Requests, me: S.Me,
   jobs: S.ProJobs, offers: S.ProOffers, post: S.Post, newOffer: S.NewOffer, sendOffer: S.SendOffer,
-  offersList: S.OffersList, offerDetail: S.OfferDetail, job: S.Job, rate: S.Rate, report: S.Report, doneDetail: S.DoneDetail,
+  offersList: S.OffersList, offerDetail: S.OfferDetail, job: S.Job, booking: S.Booking, jobDetail: S.JobDetail, rate: S.Rate, report: S.Report, endAsk: S.EndAsk, doneDetail: S.DoneDetail,
   profile: S.Profile, chats: S.Chats, chat: S.Chat, notifs: S.Notifs, settings: S.Settings,
 }
 const NAV_CUSTOMER = [['home', 'Home', 'home'], ['explore', 'Explore', 'search'], ['post', '', 'plus'], ['requests', 'Requests', 'list'], ['me', 'Me', 'user']]

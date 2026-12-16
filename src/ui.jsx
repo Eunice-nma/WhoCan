@@ -25,8 +25,10 @@ export const Btn = ({ kind = 'dark', children, style, ...p }) => <button classNa
 export const Stars = ({ n }) => <span className="stars">{'★'.repeat(n)}<span style={{ opacity: 0.25 }}>{'★'.repeat(5 - n)}</span></span>
 export const Photo = ({ src, h = 140, cat, style }) => {
   const s = src ? (src.startsWith('data:') || src.startsWith('http') ? src : img(src)) : cat ? illustration(cat) : null
-  if (!src && cat) return <div className="ph" style={{ height: h, background: illustrationBg(cat), ...style }}><img src={s} alt="" style={{ height: Math.min(h, 120), width: Math.min(h, 120) }} /></div>
-  return <img className="ph" src={s || ''} alt="" style={{ height: h, ...style }} />
+  const sq = h === 'sq' // square tile: the picture keeps most of its frame
+  const box = sq ? { aspectRatio: '1 / 1', height: 'auto' } : { height: h }
+  if (!src && cat) return <div className="ph" style={{ ...box, background: illustrationBg(cat), ...style }}><img src={s} alt="" style={sq ? { width: '62%', height: '62%' } : { height: Math.min(h, 120), width: Math.min(h, 120) }} /></div>
+  return <img className="ph" src={s || ''} alt="" style={{ ...box, ...style }} />
 }
 export const Avatar = ({ src, name = '?', size = 44 }) => src
   ? <img className="av" src={img(src)} alt="" style={{ width: size, height: size }} />

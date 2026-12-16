@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { useApp, proById, naira, num } from './store.jsx'
+import { useApp, proById, naira, num, clock } from './store.jsx'
 import { PROS, JOBS, REASONS, img } from './data.js'
 import { CATEGORIES } from './illustrations.js'
 import { Icon, Btn, Stars, Photo, Avatar, Field, Area, CategoryPicker, PhotoBox, Empty, Tabs, H2, Header, IconBtn } from './ui.jsx'
@@ -37,7 +37,7 @@ function Grid({ items, onOpen }) {
     <div className="grid">{cols.map((c, ci) => (
       <div key={ci} className="col">{c.map(([it, i]) => (
         <button key={it.id || i} className="gcard" onClick={() => onOpen(it)}>
-          <Photo src={it.img} cat={!it.img ? it.cat : null} h={heights[i % heights.length]} />
+          <Photo src={it.img} cat={!it.img ? it.cat : null} h="sq" />
           <b>{it.title}</b>
           <span>{it.meta || it.price}</span>
         </button>
@@ -189,7 +189,7 @@ export function Explore() {
           : (pros.length ? pros.map((p) => (
             <button key={p.id} className="prorow" onClick={() => { act.touch(p.id); go('profile', { id: p.id }) }}>
               <div className="who"><Avatar src={p.av} name={p.name} /><span><b>{p.name}</b><small>{p.trade} · ★ {p.rating} · {p.area}</small></span></div>
-              <div className="thumbs">{p.ready.concat(p.done).slice(0, 3).map((w, i) => <Photo key={i} src={w.img} h={92} />)}</div>
+              <div className="thumbs">{p.ready.concat(p.done).slice(0, 3).map((w, i) => <Photo key={i} src={w.img} h="sq" />)}</div>
             </button>)) : <Empty title="No pros here yet" text="Try another category." />)}
       </div>
     </>
@@ -201,13 +201,13 @@ function ReqCard({ r }) {
   const pro = r.accepted ? proById(r.offers.find((o) => o.id === r.accepted)?.proId) : null
   return (
     <div className="card">
-      <div className="row"><Photo src={r.photo} cat={r.cat} h={64} style={{ width: 64, borderRadius: 10 }} />
-        <div className="grow"><b>{r.title}</b><small>{r.status === 'progress' && pro ? `${pro.name} · in progress` : r.status === 'done' ? `Done${r.rating ? ' · ★ ' + r.rating : ''}` : [r.budget, r.date && r.date].filter(Boolean).join(' · ') || r.cat}</small></div></div>
+      <button className="row reqtop" onClick={() => (r.status === 'progress' ? go('job', { reqId: r.id }) : r.status === 'done' ? go('doneDetail', { reqId: r.id }) : null)}><Photo src={r.photo} cat={r.cat} h={64} style={{ width: 64, borderRadius: 10 }} />
+        <div className="grow"><b>{r.title}</b><small>{r.status === 'progress' && pro ? `${pro.name} · in progress` : r.status === 'done' ? `Done${r.rating ? ' · ★ ' + r.rating : ''}` : [r.budget, [r.date, r.time && clock(r.time)].filter(Boolean).join(', ')].filter(Boolean).join(' · ') || r.cat}</small></div>{(r.status === 'progress' || r.status === 'done') && <Icon n="next" s={16} />}</button>
       {r.status === 'waiting' && (r.offers.length
         ? <Btn onClick={() => go('offersList', { reqId: r.id })}>See {r.offers.length} offer{r.offers.length > 1 ? 's' : ''}</Btn>
         : <span className="chip">No offers yet</span>)}
       {r.status === 'progress' && <div className="row gap"><Btn onClick={() => act.markDone(r.id)}>Mark as done</Btn><Btn kind="light" onClick={() => go('report', { reqId: r.id })}>Report an issue</Btn></div>}
-      {r.status === 'done' && <Btn kind="light" onClick={() => go('doneDetail', { reqId: r.id })}>Details</Btn>}
+      {r.status === 'done' && <div className="row gap"><Btn kind="light" onClick={() => go('doneDetail', { reqId: r.id })}>Details</Btn><Btn kind="orange" onClick={() => act.repeatRequest(r)}>Request again</Btn></div>}
     </div>
   )
 }
@@ -263,7 +263,6 @@ export function Me({ params }) {
             {tab === 'done' && (closed.length
               ? <Grid items={closed.map((x) => ({ id: x.id, title: x.title, cat: x.cat, img: x.img, meta: x.rating ? `✓ Verified by client · ★ ${x.rating}` : 'Waiting for client to confirm' }))} onOpen={() => {}} />
               : <Empty title="No finished jobs yet" text="Jobs you complete show up here with their ratings." />)}
-            {u.roles.includes('customer') && <button className="link" onClick={() => act.switchView('customer')}>Switch to hiring</button>}
           </>
         ) : (
           <>
@@ -281,32 +280,76 @@ export function Me({ params }) {
 }
 
 /* ---------- pro tabs ---------- */
+const whenOf = (j) => [j.when, j.clock].filter(Boolean).join(', ')
 function JobCard({ j }) {
   const { s, go } = useApp()
   const sent = s.sent.some((x) => x.jobId === j.id)
   return (
     <div className="card jobcard">
-      <Photo src={j.img} cat={!j.img ? j.cat : null} h={150} />
-      <div className="row between"><div className="grow"><b>{j.title}</b><small>{j.who} · {j.area} · {j.offers} offer{j.offers === 1 ? '' : 's'}</small><b className="price">{j.budget}</b></div>
-        {sent ? <span className="chip ok">Offer sent</span> : <Btn kind="orange" onClick={() => go('sendOffer', { jobId: j.id })}>Send offer</Btn>}</div>
+      <button className="jobtap" onClick={() => go('jobDetail', { jobId: j.id })}>
+        <Photo src={j.img} cat={!j.img ? j.cat : null} h={150} />
+        <span className="grow"><b>{j.title}</b><small>{j.who} · {j.area} · {j.offers} offer{j.offers === 1 ? '' : 's'}</small>{whenOf(j) && <small className="when">Needed {whenOf(j)}</small>}<b className="price">{j.budget}</b></span>
+      </button>
+      <div className="row between">{sent ? <span className="chip ok">Offer sent</span> : <Btn kind="orange" onClick={() => go('sendOffer', { jobId: j.id })}>Send offer</Btn>}</div>
     </div>
   )
+}
+export function JobDetail({ params }) {
+  const { s, go, back } = useApp()
+  const j = JOBS.find((x) => x.id === params.jobId)
+  const sent = s.sent.some((x) => x.jobId === j.id)
+  return (
+    <>
+      <Header title="Job details" onBack={back} />
+      <div className="body pad">
+        <Photo src={j.img} cat={!j.img ? j.cat : null} h="sq" />
+        <div><b className="big">{j.title}</b><small>{j.who} · {j.area}</small></div>
+        <div className="kv"><div><small>Budget</small><b>{j.budget}</b></div><div><small>Needed</small><b>{whenOf(j) || 'Flexible'}</b></div><div><small>Offers</small><b>{j.offers}</b></div></div>
+        <div className="card"><small>What {j.who} wrote</small><p>{j.detail}</p></div>
+      </div>
+      <div className="foot">{sent ? <span className="muted">You sent an offer for this job.</span> : <Btn kind="orange" onClick={() => go('sendOffer', { jobId: j.id })}>Send offer</Btn>}</div>
+    </>
+  )
+}
+const TRADE_KEYS = [
+  [/design|ui|ux|graphic|brand/i, /\b(design|logo|app|brand|ui|ux)\b/i], [/develop|code|web|software|engineer/i, /website|web|app|build|code/i],
+  [/carpent|wood|furnit/i, /shelf|shelves|console|chair|wardrobe|carpent|wood|furniture|desk|cabinet|door/i], [/makeup|beaut|glam/i, /makeup|glam|bridal/i],
+  [/hair|braid/i, /hair|braid|wig/i], [/tailor|seam|fashion/i, /sew|asoebi|tailor|alter|outfit/i], [/driver|mover|transport/i, /move|truck|deliver|offload|pickup/i],
+  [/plumb/i, /tap|leak|plumb|tank/i], [/paint/i, /paint/i], [/clean/i, /clean/i], [/cook|cater|bak|chef/i, /cake|chops|cook|food|bake/i], [/photo|video/i, /photo|video/i],
+]
+const tradeMatch = (trade, j) => {
+  const t = trade || ''
+  if (TRADE_KEYS.some(([a, b]) => a.test(t) && b.test(j.title))) return true
+  return t.toLowerCase().split(/\s+/).filter((w) => w.length > 3).some((w) => j.title.toLowerCase().includes(w))
 }
 export function ProJobs() {
   const { s, go } = useApp()
   const cats = s.user.pro?.cats || []
-  const main = JOBS.filter((j) => j.cat === cats[0])
-  const other = JOBS.filter((j) => j.cat !== cats[0] && cats.includes(j.cat))
+  const trade = s.user.pro?.trade || ''
+  const gone = (j) => s.sent.some((x) => x.jobId === j.id && Date.now() - x.at > 10000) // an offer you sent leaves the list after a few seconds
+  const A = JOBS.filter((j) => !gone(j) && tradeMatch(trade, j) && (!cats.length || cats.includes(j.cat)))
+  const B = JOBS.filter((j) => !gone(j) && cats.includes(j.cat) && j.cat !== 'Other' && !A.includes(j))
+  const C = JOBS.filter((j) => !gone(j) && cats.includes('Other') && j.cat === 'Other')
+  const groups = [A, B, C].filter((g) => g.length)
+  const top = groups[0] || []
+  const rest = groups.slice(1).flat()
+  const book = (s.bookings || []).filter((b) => b.status === 'new')
   return (
     <>
       <TopTabs title="Jobs for you" />
       <div className="body">
         <Ask title="Make something people can book?" sub="Tap to post an offer" onClick={() => go('newOffer')} />
-        {cats[0] && <H2>{cats[0]} jobs</H2>}
-        {main.length ? main.map((j) => <JobCard key={j.id} j={j} />) : <p className="muted pad">No {cats[0]} jobs right now.</p>}
-        {other.length > 0 && <H2>Other jobs</H2>}
-        {other.map((j) => <JobCard key={j.id} j={j} />)}
-        {!main.length && !other.length && <Empty title="No jobs yet" text="Pick more job types in Settings to see more requests." action={<Btn kind="light" onClick={() => go('settings')}>Open settings</Btn>} />}
+        {book.map((b) => (
+          <button key={b.id} className="upd" onClick={() => go('booking', { id: b.id })}>
+            <Avatar name={b.customer} size={30} />
+            <span className="grow"><b>{b.customer} wants to book "{b.title}"</b><small className="ac">{naira(b.price)}</small></span>
+            <Icon n="next" s={16} />
+          </button>
+        ))}
+        {top.map((j) => <JobCard key={j.id} j={j} />)}
+        {rest.length > 0 && <H2>Other jobs</H2>}
+        {rest.map((j) => <JobCard key={j.id} j={j} />)}
+        {!top.length && <Empty title="No jobs yet" text="Pick more job types in Settings to see more requests." action={<Btn kind="light" onClick={() => go('settings')}>Open settings</Btn>} />}
       </div>
     </>
   )
@@ -386,7 +429,7 @@ export function SendOffer({ params }) {
     <>
       <Header title="Send offer" onBack={back} />
       <div className="body pad">
-        <div className="card"><Photo src={j.img} cat={!j.img ? j.cat : null} h={140} /><b>{j.title}</b><small>{j.who} · {j.area} · budget {j.budget}</small></div>
+        <div className="card"><Photo src={j.img} cat={!j.img ? j.cat : null} h={140} /><b>{j.title}</b><small>{j.who} · {j.area} · budget {j.budget}{whenOf(j) ? ' · needed ' + whenOf(j) : ''}</small></div>
         <Field label="Your price" value={d.price} onChange={set('price')} placeholder={j.budget} inputMode="numeric" />
         <Field label="How long will it take?" value={d.time} onChange={set('time')} placeholder="3 days" />
         <Area label="Note" hint="(optional)" value={d.note} onChange={set('note')} placeholder="Tell them why you are a good fit" />
@@ -432,27 +475,52 @@ export function OfferDetail({ params }) {
         <div className="kv"><div><small>Price</small><b>{naira(o.price)}</b></div><div><small>Time</small><b>{o.time}</b></div><div><small>For</small><b>{r.title}</b></div></div>
         <div className="card"><small>Their note</small><p>{o.note}</p></div>
         <H2>Their work</H2>
-        <div className="thumbs">{p.ready.concat(p.done).slice(0, 3).map((w, i) => <Photo key={i} src={w.img} h={92} />)}</div>
+        <div className="thumbs">{p.ready.concat(p.done).slice(0, 3).map((w, i) => <Photo key={i} src={w.img} h="sq" />)}</div>
       </div>
       <div className="foot"><Btn kind="light" onClick={() => act.openThread(p.id, p.name, p.av)}>Chat</Btn>{r.status === 'waiting' && <Btn kind="orange" onClick={() => act.acceptOffer(r.id, o.id)}>Accept</Btn>}</div>
     </>
   )
 }
 export function Job({ params }) {
-  const { s, go, reset, act } = useApp()
+  const { s, go, back, act } = useApp()
   const r = s.requests.find((x) => x.id === params.reqId)
   const o = r.offers.find((x) => x.id === r.accepted)
   const p = proById(o.proId)
+  const asked = [r.date, r.time && clock(r.time)].filter(Boolean).join(', ')
   return (
     <>
-      <Header title="Job" onBack={() => reset('home')} />
+      <Header title="Job" onBack={back} />
       <div className="body pad">
-        <div className="card"><span className="chip ok">In progress</span><b>{r.title}</b><small>{naira(o.price)} · {o.time}</small></div>
+        <div className="card"><span className="chip ok">In progress</span><b>{r.title}</b></div>
         <div className="who card"><Avatar src={p.av} name={p.name} size={52} /><span className="grow"><b>{p.name}</b><small>{p.trade} · ★ {p.rating}</small></span><Btn kind="light" onClick={() => act.openThread(p.id, p.name, p.av)}>Chat</Btn></div>
+        <div className="kv"><div><small>Agreed price</small><b>{naira(o.price)}</b></div><div><small>Agreed time</small><b>{o.time}</b></div></div>
+        <div className="card"><small>What you asked for</small><p>{r.detail || 'No extra details added.'}</p>
+          {(asked || r.budget) && <small>{[asked && 'You asked for ' + asked, r.budget && 'Budget ' + r.budget].filter(Boolean).join(' · ')}</small>}</div>
+        {r.photo && <Photo src={r.photo} h="sq" />}
+        <div className="card"><small>{p.name.split(' ')[0]}'s note</small><p>{o.note}</p></div>
         <p className="muted">When the work is finished, either of you can mark it as done.</p>
         <button className="link" onClick={() => go('report', { reqId: r.id })}>Report an issue</button>
       </div>
       <div className="foot"><Btn onClick={() => act.markDone(r.id)}>Mark as done</Btn></div>
+    </>
+  )
+}
+export function Booking({ params }) {
+  const { s, act, back } = useApp()
+  const b = (s.bookings || []).find((x) => x.id === params.id)
+  if (!b) return <><Header title="Booking" onBack={back} /><Empty title="Booking not found" text="It may have been removed." /></>
+  return (
+    <>
+      <Header title="Booking request" onBack={back} />
+      <div className="body pad">
+        <div className="who card"><Avatar name={b.customer} size={52} /><span className="grow"><b>{b.customer}</b><small>Wants to book your offer</small></span></div>
+        <div className="kv"><div><small>Offer</small><b>{b.title}</b></div><div><small>Price</small><b>{naira(b.price)}</b></div><div><small>When</small><b>{b.when}</b></div></div>
+        <div className="card"><small>Their message</small><p>{b.note}</p></div>
+        <p className="muted">You can accept it, or chat first to agree the details.</p>
+      </div>
+      {b.status === 'new'
+        ? <div className="foot"><Btn kind="light" onClick={() => act.declineBooking(b.id)}>Decline</Btn><Btn kind="orange" onClick={() => act.acceptBooking(b.id)}>Accept</Btn></div>
+        : <div className="foot"><span className="muted">{b.status === 'accepted' ? 'You accepted this booking.' : 'You declined this booking.'}</span></div>}
     </>
   )
 }
@@ -470,7 +538,7 @@ export function Rate({ params }) {
         <div className="starpick">{[1, 2, 3, 4, 5].map((i) => <button key={i} onClick={() => setN(i)} style={{ color: i <= n ? '#B04A12' : '#D8D4CB' }}>★</button>)}</div>
         <Area label="Add a note" hint="(optional)" value={t} onChange={(e) => setT(e.target.value)} placeholder="What went well?" />
       </div>
-      <div className="foot"><Btn kind="light" onClick={() => reset('home')}>Later</Btn><Btn kind="orange" disabled={!n} onClick={() => act.rate(r.id, n, t)}>Submit</Btn></div>
+      <div className="foot"><Btn kind="light" onClick={() => reset('requests', { tab: 'done' })}>Skip</Btn><Btn kind="orange" disabled={!n} onClick={() => act.rate(r.id, n, t)}>Submit</Btn></div>
     </>
   )
 }
@@ -488,8 +556,22 @@ export function Report({ params }) {
     </>
   )
 }
+export function EndAsk({ params }) {
+  const { act, reset } = useApp()
+  const keep = () => reset(params.sentId ? 'offers' : 'requests', params.sentId ? {} : { tab: 'progress' })
+  return (
+    <>
+      <Header title="Report sent" />
+      <div className="body pad center" style={{ justifyContent: 'center' }}>
+        <b style={{ fontSize: 18 }}>Do you want to end the work?</b>
+        <p className="muted">We will look into it. You can keep going and sort it out with them, or end it now. Rating is optional.</p>
+      </div>
+      <div className="foot"><Btn kind="light" onClick={keep}>Keep going</Btn><Btn kind="orange" onClick={() => (params.sentId ? (act.proDone(params.sentId), reset('offers', {})) : act.endWork(params.reqId))}>End the work</Btn></div>
+    </>
+  )
+}
 export function DoneDetail({ params }) {
-  const { s, back, go } = useApp()
+  const { s, back, go, act } = useApp()
   const r = s.requests.find((x) => x.id === params.reqId)
   const o = r.offers.find((x) => x.id === r.accepted); const p = o && proById(o.proId)
   return (
@@ -502,6 +584,7 @@ export function DoneDetail({ params }) {
         <div className="kv"><div><small>Date</small><b>{new Date(r.doneAt || r.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</b></div><div><small>Price</small><b>{o ? naira(o.price) : '-'}</b></div><div><small>Your rating</small><b>{r.rating ? '★ ' + r.rating : '-'}</b></div></div>
         {r.review && <div className="card"><small>Your note</small><p>{r.review}</p></div>}
       </div>
+      <div className="foot"><Btn kind="orange" onClick={() => act.repeatRequest(r)}>Request again</Btn></div>
     </>
   )
 }

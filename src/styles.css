@@ -159,3 +159,20 @@ button.who { border: 1px solid var(--line); background: #fff }
   .chat { padding-left: 14px; padding-right: 14px }
   .gcard b { font-size: 14px } .gcard span { font-size: 12px }
 }
+
+/* square pictures */
+.gcard .ph { object-position: 50% 30% }
+.thumbs .ph { object-position: 50% 30% }
+button.reqtop { width: 100%; border: 0; background: none; padding: 0; text-align: left }
+
+.tabs + .body { padding-top: 14px }
+button.jobtap { display: flex; flex-direction: column; gap: 8px; width: 100%; border: 0; background: none; padding: 0; text-align: left }
+.jobcard > button.jobtap > .grow { margin: 0 12px; display: block }
+.jobcard > button.jobtap > .ph { margin: 0 }
+.jobcard > .row { padding: 0 }
+small.when { color: var(--o); font-weight: 600 }
+.big { font-size: 18px; display: block; margin-bottom: 2px }
+.jobcard > button.jobtap { margin-left: 0; margin-right: 0; width: 100% }
+.jobcard > .row { justify-content: flex-end }
+.jobcard > .row .btn { flex: 1 }
+.jobcard .ph { aspect-ratio: 4 / 3; height: auto !important; object-position: 50% 25% }
