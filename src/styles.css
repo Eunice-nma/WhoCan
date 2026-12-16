@@ -164,7 +164,7 @@ button.who { border: 1px solid var(--line); background: #fff }
   .gcard b { font-size: 14px } .gcard span { font-size: 12px }
   .nav .plus-m { display: none }
   .nav .postbtns { display: flex; order: 99; flex-direction: column; gap: 8px; margin-top: 18px }
-  .pb { height: 46px; border-radius: 10px; font-size: 15px; font-weight: 600; font-family: inherit; padding: 0 14px }
+  .nav .pb { display: flex; align-items: center; justify-content: center; gap: 8px; height: 46px; border-radius: 10px; font-size: 15px; font-weight: 600; font-family: inherit; padding: 0 14px }
   .pb.solid { background: var(--o); color: #fff; border: 1px solid var(--o) }
   .pb.line { background: transparent; color: var(--k); border: 1px solid var(--k) }
   .joblist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 0 14px; align-items: stretch }

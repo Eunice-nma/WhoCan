@@ -11,7 +11,6 @@ export function Me({ params }) {
   const u = s.user
   const done = s.requests.filter((r) => r.status === 'done')
   const open = s.requests.filter((r) => r.status !== 'done')
-  const sentActive = s.sent.filter((x) => x.status === 'waiting')
   const doneFirst = !!s.user.pro?.doneFirst
   const [tab, setTab] = useState(params.tab || (doneFirst ? 'done' : 'ready'))
   const mine = s.listings,
@@ -68,12 +67,6 @@ export function Me({ params }) {
               sub={open[0] ? open[0].title : 'Need something done? Post a request'}
               badge={open.length ? String(open.length) : ''}
               onClick={() => go(open.length ? 'requests' : 'post')}
-            />
-            <Tile
-              title="My offers"
-              sub="Offers you have sent"
-              badge={sentActive.length ? `${sentActive.length} waiting` : ''}
-              onClick={() => go('offers')}
             />
             <Tabs
               items={

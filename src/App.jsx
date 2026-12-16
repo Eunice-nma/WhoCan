@@ -87,10 +87,10 @@ function Shell() {
                 </button>
                 <div className="postbtns">
                   <button className="pb solid" onClick={() => go('newOffer')}>
-                    Post an offer
+                    <Icon n="plus" s={18} /> Post an offer
                   </button>
                   <button className="pb line" onClick={() => go('post')}>
-                    Post a request
+                    <Icon n="plus" s={18} /> Post a request
                   </button>
                 </div>
               </React.Fragment>
