@@ -7,6 +7,7 @@ import {
   Btn,
   Photo,
   Avatar,
+  Stars,
   Field,
   Area,
   CategoryPicker,
@@ -150,6 +151,13 @@ export function Post({ params }) {
             <Icon n="next" />
           </button>
         )}
+        {pre.note && (
+          <div className="info">
+            <b>Note from {proById(pre.forPro)?.name}</b>
+            <br />
+            {pre.note}
+          </div>
+        )}
         <Field
           label="What do you need done?"
           value={d.title}
@@ -200,6 +208,7 @@ export function Post({ params }) {
           onClick={() =>
             act.postRequest({
               ...d,
+              dateISO: d.date,
               date:
                 d.date &&
                 new Date(d.date).toLocaleDateString('en-GB', {
@@ -253,10 +262,12 @@ export function OffersList({ params }) {
                   <small>{o.time}</small>
                 </div>
                 <div className="row gap">
-                  <Btn kind="light" onClick={() => act.openThread(p.id, p.name, p.av)}>
-                    Chat
+                  <Btn kind="light" onClick={() => go('offerDetail', { reqId: r.id, offerId: o.id })}>
+                    Details
                   </Btn>
-                  <Btn onClick={() => go('offerDetail', { reqId: r.id, offerId: o.id })}>Details</Btn>
+                  <Btn kind="orange" onClick={() => act.acceptOffer(r.id, o.id)}>
+                    Accept
+                  </Btn>
                 </div>
               </div>
             )
@@ -322,11 +333,23 @@ export function OfferDetail({ params }) {
               <Photo key={i} src={w.img} h={92} />
             ))}
         </div>
+        <H2>Reviews</H2>
+        {p.reviews?.length ? (
+          p.reviews.map((rv, i) => (
+            <div key={i} className="card">
+              <div className="row between">
+                <b>{rv.who}</b>
+                <Stars n={rv.rate} />
+              </div>
+              <small>{rv.job}</small>
+              <p>{rv.text}</p>
+            </div>
+          ))
+        ) : (
+          <p className="muted">No reviews yet.</p>
+        )}
       </div>
       <div className="foot">
-        <Btn kind="light" onClick={() => act.openThread(p.id, p.name, p.av)}>
-          Chat
-        </Btn>
         {r.status === 'waiting' && (
           <Btn kind="orange" onClick={() => act.acceptOffer(r.id, o.id)}>
             Accept

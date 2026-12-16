@@ -85,7 +85,10 @@ export function Me({ params }) {
             />
             {tab === 'ready' &&
               (mine.length ? (
-                <Grid items={mine.map((l) => ({ ...l, meta: `${l.price} · ${l.time}` }))} onOpen={() => {}} />
+                <Grid
+                  items={mine.map((l) => ({ ...l, meta: `${l.price} · ${l.time}` }))}
+                  onOpen={(l) => go('newOffer', { id: l.id })}
+                />
               ) : (
                 <Empty
                   title="Nothing to book yet"
@@ -107,7 +110,7 @@ export function Me({ params }) {
                     img: x.img,
                     meta: x.rating ? `✓ Verified by client · ★ ${x.rating}` : 'Waiting for client to confirm',
                   }))}
-                  onOpen={() => {}}
+                  onOpen={(it) => go('proDoneDetail', { id: it.id })}
                 />
               ) : (
                 <Empty

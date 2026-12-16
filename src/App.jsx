@@ -17,6 +17,7 @@ const ROUTES = {
   post: S.Post,
   newOffer: S.NewOffer,
   create: S.Create,
+  proDoneDetail: S.ProDoneDetail,
   sendOffer: S.SendOffer,
   offersList: S.OffersList,
   offerDetail: S.OfferDetail,

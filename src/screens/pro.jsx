@@ -1,7 +1,7 @@
 /* What a pro sees: jobs, job details, sending offers and booking requests. */
 import React, { useState } from 'react'
-import { useApp, naira } from '../store.jsx'
-import { JOBS } from '../data.js'
+import { useApp, naira, num, proById } from '../store.jsx'
+import { JOBS, img } from '../data.js'
 import {
   Icon,
   Btn,
@@ -121,6 +121,7 @@ const tradeMatch = (trade, j) => {
 
 export function ProJobs() {
   const { s, go } = useApp()
+  const fresh = s.requests.filter((r) => r.status === 'waiting' && r.offers.length > (r.seenN || 0))
   const cats = s.user.pro?.cats || []
   const trade = s.user.pro?.trade || ''
   const gone = (j) => s.sent.some((x) => x.jobId === j.id && Date.now() - x.at > 10000) // an offer you sent leaves the list after a few seconds
@@ -152,6 +153,26 @@ export function ProJobs() {
             <Icon n="next" s={16} />
           </button>
         ))}
+        {fresh.map((r) => {
+          const n = r.offers.length - (r.seenN || 0)
+          const low = Math.min(...r.offers.map((o) => o.price))
+          return (
+            <button key={r.id} className="upd" onClick={() => go('offersList', { reqId: r.id })}>
+              <span className="avs">
+                {r.offers.slice(0, 2).map((o) => (
+                  <Avatar key={o.id} src={proById(o.proId)?.av} name={proById(o.proId)?.name} size={30} />
+                ))}
+              </span>
+              <span className="grow">
+                <b>
+                  {n} new offer{n > 1 ? 's' : ''} for {r.title}
+                </b>
+                <small className="ac">From {naira(low)}</small>
+              </span>
+              <Icon n="next" s={16} />
+            </button>
+          )
+        })}
         <div className="joblist">
           {top.map((j) => (
             <JobCard key={j.id} j={j} />
@@ -179,10 +200,18 @@ export function ProJobs() {
   )
 }
 
+// remembers which tab was open, so coming back from a finished job lands on the same tab
+let returnTab = null
+
 export function ProOffers({ params }) {
   const { s, act, go } = useApp()
-  const [tab, setTab] = useState(params.tab || 'waiting')
+  const [tab, setTab] = useState(() => {
+    const t = params.tab || returnTab || 'waiting'
+    returnTab = null
+    return t
+  })
   const list = s.sent.filter((x) => x.status === tab)
+  const asks = tab === 'waiting' ? (s.bookings || []).filter((b) => b.status === 'new') : []
   const msg = {
     waiting: 'Offers you send show up here until the customer decides.',
     progress: 'Accepted offers show up here while you work on them.',
@@ -202,21 +231,46 @@ export function ProOffers({ params }) {
         onChange={setTab}
       />
       <div className="body">
-        {list.length ? (
+        {asks.map((b) => (
+          <button key={b.id} className="card priority" onClick={() => go('booking', { id: b.id })}>
+            <div className="row">
+              <Photo src={b.img} cat={b.cat} h={64} style={{ width: 64, borderRadius: 10 }} />
+              <div className="grow">
+                <b>{b.title}</b>
+                <small>
+                  {b.customer} wants to book this · {b.when}
+                </small>
+                <b className="price">{naira(b.price)}</b>
+              </div>
+            </div>
+            <span className="chip hot">Needs your reply</span>
+          </button>
+        ))}
+        {list.length || asks.length ? (
           list.map((x) => (
             <div key={x.id} className="card">
-              <div className="row">
-                <Photo src={x.img} cat={x.cat} h={64} style={{ width: 64, borderRadius: 10 }} />
-                <div className="grow">
-                  <b>{x.title}</b>
-                  <small>
-                    {x.customer} · {x.area}
-                  </small>
-                  <b className="price">
-                    {naira(x.price)} · {x.time}
-                  </b>
+              <button
+                className="reqtop"
+                disabled={x.status !== 'closed'}
+                onClick={() => {
+                  returnTab = tab
+                  go('proDoneDetail', { id: x.id })
+                }}
+              >
+                <div className="row">
+                  <Photo src={x.img} cat={x.cat} h={64} style={{ width: 64, borderRadius: 10 }} />
+                  <div className="grow">
+                    <b>{x.title}</b>
+                    <small>
+                      {x.customer} · {x.area}
+                    </small>
+                    <b className="price">
+                      {naira(x.price)} · {x.time}
+                    </b>
+                  </div>
+                  {x.status === 'closed' && <Icon n="next" s={16} />}
                 </div>
-              </div>
+              </button>
               {x.status === 'waiting' && <span className="chip">Waiting for {x.customer} to decide</span>}
               {x.status === 'progress' && (
                 <div className="row gap">
@@ -241,13 +295,21 @@ export function ProOffers({ params }) {
   )
 }
 
-export function NewOffer() {
-  const { act, back } = useApp()
-  const [d, setD] = useState({ title: '', price: '', time: '', cat: '', photo: '' })
+export function NewOffer({ params = {} }) {
+  const { s, act, back } = useApp()
+  const old = params.id ? s.listings.find((l) => l.id === params.id) : null
+  const [d, setD] = useState({
+    title: old?.title || '',
+    price: old?.price || '',
+    time: old && old.time !== 'Ask me' ? old.time : '',
+    note: old?.note || '',
+    cat: old?.cat || '',
+    photo: old?.img || '',
+  })
   const set = (k) => (e) => setD({ ...d, [k]: e.target.value })
   return (
     <>
-      <Header title="Post an offer" onBack={back} />
+      <Header title={old ? 'Edit offer' : 'Post an offer'} onBack={back} />
       <div className="body pad">
         <Field
           label="What are you offering?"
@@ -262,7 +324,14 @@ export function NewOffer() {
           placeholder="₦18,000"
           inputMode="numeric"
         />
-        <Field label="How long does it take?" value={d.time} onChange={set('time')} placeholder="3 days" />
+        <Field label="Time" value={d.time} onChange={set('time')} placeholder="3 days, or starts Monday" />
+        <Area
+          label="Note"
+          hint="(optional)"
+          value={d.note}
+          onChange={set('note')}
+          placeholder="What is included, what you bring, anything customers should know"
+        />
         <CategoryPicker
           value={d.cat}
           onChange={(c) => setD({ ...d, cat: c })}
@@ -280,18 +349,25 @@ export function NewOffer() {
         <Btn
           kind="orange"
           disabled={!d.title.trim() || !d.price.trim() || !d.cat}
-          onClick={() =>
-            act.addListing({
+          onClick={() => {
+            const data = {
               title: d.title,
               price: d.price.startsWith('₦') ? d.price : '₦' + d.price,
               time: d.time || 'Ask me',
+              note: d.note.trim(),
               cat: d.cat,
               img: d.photo || null,
-            })
-          }
+            }
+            return old ? act.updateListing(old.id, data) : act.addListing(data)
+          }}
         >
-          Post offer
+          {old ? 'Save changes' : 'Post offer'}
         </Btn>
+        {old && (
+          <Btn kind="light" onClick={() => act.deleteListing(old.id)}>
+            Remove
+          </Btn>
+        )}
       </div>
     </>
   )
@@ -321,7 +397,7 @@ export function SendOffer({ params }) {
           placeholder={j.budget || '₦15,000'}
           inputMode="numeric"
         />
-        <Field label="How long will it take?" value={d.time} onChange={set('time')} placeholder="3 days" />
+        <Field label="Time" value={d.time} onChange={set('time')} placeholder="3 days, or Tue 9 a.m." />
         <Area
           label="Note"
           hint="(optional)"
@@ -353,6 +429,11 @@ export function Booking({ params }) {
         <Empty title="Booking not found" text="It may have been removed." />
       </>
     )
+  const live = s.listings.find((l) => l.id === b.listingId)
+  const mine = live
+    ? { price: live.price, time: live.time, note: live.note }
+    : b.mine || { price: naira(b.price), time: 'Ask me', note: '' }
+  const diff = b.price - num(mine.price)
   return (
     <>
       <Header title="Booking request" onBack={back} />
@@ -364,25 +445,50 @@ export function Booking({ params }) {
             <small>Wants to book your offer</small>
           </span>
         </div>
-        <div className="kv">
-          <div>
-            <small>Offer</small>
+        <div className="compare">
+          <div className="card">
+            <small>Your offer</small>
             <b>{b.title}</b>
+            <div>
+              <small>Price</small>
+              <b>{naira(num(mine.price))}</b>
+            </div>
+            <div>
+              <small>Time</small>
+              <b>{mine.time}</b>
+            </div>
+            {mine.note && (
+              <div>
+                <small>Your note</small>
+                <span>{mine.note}</span>
+              </div>
+            )}
           </div>
-          <div>
-            <small>Price</small>
-            <b>{naira(b.price)}</b>
-          </div>
-          <div>
-            <small>When</small>
-            <b>{b.when}</b>
+          <div className="card theirs">
+            <small>{b.customer} offers</small>
+            <b>{b.title}</b>
+            <div>
+              <small>Price</small>
+              <b>{naira(b.price)}</b>
+            </div>
+            <div>
+              <small>When</small>
+              <b>{b.when}</b>
+            </div>
+            {diff !== 0 && (
+              <div>
+                <small>Compared to yours</small>
+                <b className={diff < 0 ? 'ac' : ''}>
+                  {naira(Math.abs(diff))} {diff < 0 ? 'lower' : 'higher'}
+                </b>
+              </div>
+            )}
           </div>
         </div>
         <div className="card">
           <small>Their message</small>
           <p>{b.note}</p>
         </div>
-        <p className="muted">You can accept it, or chat first to agree the details.</p>
       </div>
       {b.status === 'new' ? (
         <div className="foot">
@@ -420,6 +526,74 @@ export function Create() {
           sub="Need something done? Ask for offers from other pros"
           onClick={() => go('post')}
         />
+      </div>
+    </>
+  )
+}
+
+export function ProDoneDetail({ params }) {
+  const { s, act, back } = useApp()
+  const x = s.sent.find((i) => i.id === params.id)
+  const first = x?.img ? (x.img.startsWith('data:') ? x.img : img(x.img)) : ''
+  const [photo, setPhoto] = useState(first)
+  if (!x) return <Empty title="Job not found" text="It may have been removed." />
+  const doneOn = x.doneAt
+    ? new Date(x.doneAt).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
+    : 'Earlier'
+  return (
+    <>
+      <Header title="Finished job" onBack={back} />
+      <div className="body pad">
+        <b className="big">{x.title}</b>
+        <PhotoBox
+          value={photo}
+          onChange={setPhoto}
+          cat={x.cat}
+          note="Add a photo of the finished work. Customers see it on your profile."
+        />
+        <div className="kv">
+          <div>
+            <small>Customer</small>
+            <b>{x.customer}</b>
+          </div>
+          <div>
+            <small>Price</small>
+            <b>{naira(x.price)}</b>
+          </div>
+          <div>
+            <small>Time</small>
+            <b>{x.time}</b>
+          </div>
+        </div>
+        <div className="kv">
+          <div>
+            <small>Done on</small>
+            <b>{doneOn}</b>
+          </div>
+          <div>
+            <small>Place</small>
+            <b>{x.area}</b>
+          </div>
+          <div>
+            <small>Rating</small>
+            <b>{x.rating ? `★ ${x.rating}` : 'Not yet'}</b>
+          </div>
+        </div>
+        {x.review && (
+          <div className="card">
+            <small>{x.customer} wrote</small>
+            <p>{x.review}</p>
+          </div>
+        )}
+      </div>
+      <div className="foot">
+        <Btn
+          kind="orange"
+          disabled={photo === first}
+          onClick={() => act.updateSent(x.id, { img: photo || null })}
+        >
+          Save photo
+        </Btn>
       </div>
     </>
   )

@@ -61,7 +61,9 @@ export function Home() {
           }))}
           onOpen={(l) => {
             act.touch(l.pro.id)
-            go('post', { prefill: { title: l.title, cat: l.pro.cat, forPro: l.pro.id, budget: l.price } })
+            go('post', {
+              prefill: { title: l.title, cat: l.pro.cat, forPro: l.pro.id, budget: l.price, note: l.note },
+            })
           }}
         />
       </div>
@@ -117,7 +119,15 @@ export function Explore() {
               items={works.map((l) => ({ ...l, meta: `${l.price} · ${l.pro.name}` }))}
               onOpen={(l) => {
                 act.touch(l.pro.id)
-                go('post', { prefill: { title: l.title, cat: l.pro.cat, forPro: l.pro.id, budget: l.price } })
+                go('post', {
+                  prefill: {
+                    title: l.title,
+                    cat: l.pro.cat,
+                    forPro: l.pro.id,
+                    budget: l.price,
+                    note: l.note,
+                  },
+                })
               }}
             />
           ) : (
@@ -211,7 +221,9 @@ export function Profile({ params }) {
           <Grid
             items={p.ready.map((l) => ({ ...l, meta: `${l.price} · ${l.time}` }))}
             onOpen={(l) =>
-              go('post', { prefill: { title: l.title, cat: p.cat, forPro: p.id, budget: l.price } })
+              go('post', {
+                prefill: { title: l.title, cat: p.cat, forPro: p.id, budget: l.price, note: l.note },
+              })
             }
           />
         )}

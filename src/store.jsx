@@ -63,6 +63,13 @@ export const clock = (t) => {
   return fmtH(H + (M || 0) / 60)
 }
 const HOURLY = ['Beauty & Fashion', 'Events', 'Care']
+// the date a few days before the deadline, written the same way as the deadline ("Tue, 30 Dec")
+const daysBefore = (iso, n) => {
+  if (!iso) return ''
+  const t = new Date(iso)
+  t.setDate(t.getDate() - n)
+  return t.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
+}
 const offerTimes = (d) => {
   if (d.time) {
     const [H, M] = d.time.split(':').map(Number)
@@ -73,7 +80,11 @@ const offerTimes = (d) => {
   if (d.date)
     return HOURLY.includes(d.cat)
       ? [8, 10, 9].map((h) => `${d.date}, ${fmtH(h)}`)
-      : ['By ' + d.date, '1 day before', '2 days before']
+      : [
+          'By ' + d.date,
+          daysBefore(d.dateISO, 1) || '1 day before',
+          daysBefore(d.dateISO, 2) || '2 days before',
+        ]
   if (HOURLY.includes(d.cat)) return ['Tomorrow, 9 a.m.', 'Tomorrow, 11 a.m.', 'Today, 5 p.m.']
   return (
     {
@@ -421,8 +432,14 @@ export function AppProvider({ children }) {
       },
       proDone: (id) =>
         upd((p) => ({
-          sent: p.sent.map((x) => (x.id === id ? { ...x, status: 'closed', rateAt: Date.now() + 4000 } : x)),
+          sent: p.sent.map((x) =>
+            x.id === id ? { ...x, status: 'closed', rateAt: Date.now() + 4000, doneAt: Date.now() } : x,
+          ),
         })),
+      updateSent: (id, d) => {
+        upd((p) => ({ sent: p.sent.map((x) => (x.id === id ? { ...x, ...d } : x)) }))
+        setToast('Saved.')
+      },
       addListing: (d) => {
         const now = Date.now()
         const price = num(d.price)
@@ -437,8 +454,11 @@ export function AppProvider({ children }) {
         const note = tech
           ? `Hi, I want to build my portfolio website and I saw your "${d.title}" offer. Can you help me?`
           : `Hi, I saw your "${d.title}" offer. Can you do it for me this week?`
+        const listingId = uid('l')
         const booking = {
           id: uid('b'),
+          listingId,
+          mine: { price: d.price, time: d.time || 'Ask me', note: d.note || '' },
           title: d.title,
           cat: d.cat,
           img: d.img || null,
@@ -450,12 +470,24 @@ export function AppProvider({ children }) {
           showAt: now + 8000,
         }
         upd((p) => ({
-          listings: [{ id: uid('l'), ...d, at: now }].concat(p.listings),
+          listings: [{ id: listingId, ...d, at: now }].concat(p.listings),
           bookings: (p.bookings || []).concat(booking),
         }))
         hist.current = []
         setRoute({ name: 'me', params: { tab: 'ready' } })
         setToast('Offer posted on your profile.')
+      },
+      updateListing: (id, d) => {
+        upd((p) => ({ listings: p.listings.map((l) => (l.id === id ? { ...l, ...d } : l)) }))
+        hist.current = []
+        setRoute({ name: 'me', params: { tab: 'ready' } })
+        setToast('Offer updated.')
+      },
+      deleteListing: (id) => {
+        upd((p) => ({ listings: p.listings.filter((l) => l.id !== id) }))
+        hist.current = []
+        setRoute({ name: 'me', params: { tab: 'ready' } })
+        setToast('Offer removed.')
       },
       acceptBooking: (id) => {
         setS((p) => {

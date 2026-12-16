@@ -15,7 +15,14 @@ export const PROS = [
     av: 'carpenter.jpg',
     bio: '12 years making wardrobes, shelves and TV consoles. Light wood is my thing.',
     ready: [
-      { id: 'p1a', title: 'Floating shelves', price: '₦18,000', time: '3 days', img: 'shelf.jpg' },
+      {
+        id: 'p1a',
+        title: 'Floating shelves',
+        price: '₦18,000',
+        time: '3 days',
+        img: 'shelf.jpg',
+        note: 'Price is for three shelves, light wood, fitted. I bring my own tools.',
+      },
       { id: 'p1b', title: 'Lounge chair', price: '₦60,000', time: '2 weeks', img: 'chair.jpg' },
       { id: 'p1c', title: 'Wardrobe doors', price: '₦90,000', time: '1 week', img: 'carpenter.jpg' },
       { id: 'p1d', title: 'TV console', price: '₦85,000', time: '2 weeks', img: 'shelf.jpg' },
@@ -52,7 +59,14 @@ export const PROS = [
     av: 'makeup.jpg',
     bio: 'Soft glam, bridal and events. I come to you with my own lights.',
     ready: [
-      { id: 'p2a', title: 'Soft glam', price: '₦15,000', time: '2 hours', img: 'makeup2.jpg' },
+      {
+        id: 'p2a',
+        title: 'Soft glam',
+        price: '₦15,000',
+        time: '2 hours',
+        img: 'makeup2.jpg',
+        note: 'Lashes included. I can come to you for a small extra fee.',
+      },
       { id: 'p2b', title: 'Bridal makeup', price: '₦60,000', time: 'Half a day', img: 'makeup.jpg' },
       { id: 'p2c', title: 'Gele tying', price: '₦8,000', time: '1 hour', img: 'gele.jpg' },
     ],

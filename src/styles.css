@@ -191,3 +191,12 @@ small.when { color: var(--o); font-weight: 600 }
 .forpro { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); text-align: left }
 .forpro > span { flex: 1; display: flex; flex-direction: column; min-width: 0 }
 .forpro b { font-size: 15px }
+.addphoto { display: inline-flex; align-items: center; gap: 8px }
+.addphoto svg { flex: none }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.compare .card { display: flex; flex-direction: column; gap: 8px; min-width: 0 }
+.compare .card > div { display: flex; flex-direction: column; gap: 1px }
+.compare .card span { font-size: 13px; line-height: 1.4 }
+.compare .theirs { background: var(--soft) }
+button.card.priority { display: flex; flex-direction: column; width: calc(100% - 28px); box-sizing: border-box; text-align: left; font-family: inherit; border: 1.5px solid var(--o); background: #fff }
+.chip.hot { background: var(--o); color: #fff; padding: 4px 10px; border-radius: 999px; align-self: flex-start }

@@ -163,7 +163,7 @@ export function PhotoBox({ value, onChange, cat, note }) {
         ) : cat ? (
           <img src={illustration(cat)} alt="" style={{ width: 124, height: 124 }} />
         ) : (
-          <span className="muted">
+          <span className="muted addphoto">
             <Icon n="photo" s={18} /> Add a photo
           </span>
         )}

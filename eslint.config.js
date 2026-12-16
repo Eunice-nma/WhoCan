@@ -19,6 +19,7 @@ export default [
     rules: {
       ...reactHooks.configs.recommended.rules,
       'react/jsx-uses-vars': 'error',
+      'react/jsx-no-undef': 'error',
       'react/jsx-uses-react': 'error',
       'no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
     },
